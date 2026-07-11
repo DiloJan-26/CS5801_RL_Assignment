@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from agents.a3c import train_a3c
 from agents.reinforce import train_reinforce
 from agents.reinforce_baseline import train_reinforce_baseline
 from agents.utils import ensure_dir
@@ -70,7 +71,14 @@ def main():
         return
 
     if args.algo == "a3c":
-        print("A3C is not implemented yet. It will be added in Phase 6.")
+        train_a3c(
+            seeds=args.seeds,
+            episodes=args.episodes,
+            output_csv=Path(args.outdir) / "a3c_rewards.csv",
+            workers=args.workers,
+            n_steps=20,
+            progress_interval=100,
+        )
         return
 
 

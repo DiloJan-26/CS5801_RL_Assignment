@@ -83,6 +83,24 @@ Results are saved to `results/reinforce_baseline_rewards.csv`. This version
 learns a value baseline `V(s_t)` and uses the advantage `G_t - V(s_t)`. Full
 training should be done in Colab.
 
+## Running A3C
+
+Run a short A3C smoke test as a Python script:
+
+```bash
+python run_experiment.py --algo a3c --episodes 20 --seeds 1 --workers 2
+```
+
+Run the full planned A3C experiment in Colab:
+
+```bash
+python run_experiment.py --algo a3c --episodes 5000 --seeds 1 2 3 5 8 --workers 2
+```
+
+Results are saved to `results/a3c_rewards.csv`. A3C uses multiple CPU worker
+processes and should be run as a Python script in Colab. Do not run A3C inside
+an interactive notebook cell directly.
+
 ## Colab Training Note
 
 The full training runs are expected to be computationally expensive. Later
