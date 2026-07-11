@@ -39,6 +39,15 @@ pip install -r requirements.txt
 MuJoCo support is provided through `gymnasium[mujoco]==1.3.0`. If setup is done
 in Google Colab, install the same requirements before running experiments.
 
+## Environment Check
+
+Verify the local Gymnasium MuJoCo setup before implementing or running agents:
+
+```bash
+python check_env.py
+python check_env.py --steps 10 --seed 1
+```
+
 ## Colab Training Note
 
 The full training runs are expected to be computationally expensive. Later
