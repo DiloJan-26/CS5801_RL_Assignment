@@ -65,6 +65,24 @@ python run_experiment.py --algo reinforce --episodes 5000 --seeds 1 2 3 5 8
 Results are saved to `results/reinforce_rewards.csv`. Full 5000-episode
 training should be done in Colab, not on the low-RAM local machine.
 
+## Running REINFORCE with Baseline
+
+Run a short baseline-subtraction smoke test:
+
+```bash
+python run_experiment.py --algo baseline --episodes 20 --seeds 1
+```
+
+Run the full planned baseline experiment in Colab:
+
+```bash
+python run_experiment.py --algo baseline --episodes 5000 --seeds 1 2 3 5 8
+```
+
+Results are saved to `results/reinforce_baseline_rewards.csv`. This version
+learns a value baseline `V(s_t)` and uses the advantage `G_t - V(s_t)`. Full
+training should be done in Colab.
+
 ## Colab Training Note
 
 The full training runs are expected to be computationally expensive. Later

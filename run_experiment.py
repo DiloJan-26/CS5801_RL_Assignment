@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from agents.reinforce import train_reinforce
+from agents.reinforce_baseline import train_reinforce_baseline
 from agents.utils import ensure_dir
 
 
@@ -60,7 +61,12 @@ def main():
         return
 
     if args.algo == "baseline":
-        print("Baseline REINFORCE is not implemented yet. It will be added in Phase 5.")
+        train_reinforce_baseline(
+            seeds=args.seeds,
+            episodes=args.episodes,
+            output_csv=Path(args.outdir) / "reinforce_baseline_rewards.csv",
+            progress_interval=100,
+        )
         return
 
     if args.algo == "a3c":
