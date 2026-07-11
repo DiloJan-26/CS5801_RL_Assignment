@@ -101,6 +101,41 @@ Results are saved to `results/a3c_rewards.csv`. A3C uses multiple CPU worker
 processes and should be run as a Python script in Colab. Do not run A3C inside
 an interactive notebook cell directly.
 
+For A3C smoke tests, use:
+
+```bash
+python -m agents.a3c
+```
+
+Do not use:
+
+```bash
+python agents/a3c.py
+```
+
+## Running All Experiments and Generating Plots
+
+Run a small end-to-end smoke test:
+
+```bash
+python run_all.py --episodes 20 --seeds 1 2 --workers 2
+python plot_results.py --window 10
+```
+
+Run the full assignment experiment suite in Colab:
+
+```bash
+python run_all.py --episodes 5000 --seeds 1 2 3 5 8 --workers 2
+python plot_results.py --window 100
+```
+
+The full run writes `results/combined_results.csv`. Plot generation writes:
+
+- `plots/reinforce_curve.png`
+- `plots/reinforce_baseline_curve.png`
+- `plots/a3c_curve.png`
+- `plots/comparison_curve.png`
+
 ## Colab Training Note
 
 The full training runs are expected to be computationally expensive. Later
