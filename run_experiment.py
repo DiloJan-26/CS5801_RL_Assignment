@@ -1,6 +1,10 @@
 """Command-line entry point for running a single RL experiment."""
 
 import argparse
+from pathlib import Path
+
+from agents.reinforce import train_reinforce
+from agents.utils import ensure_dir
 
 
 def parse_args():
@@ -24,7 +28,7 @@ def parse_args():
         "--seeds",
         nargs="+",
         type=int,
-        required=True,
+        default=[1, 2, 3, 5, 8],
         help="One or more random seeds.",
     )
     parser.add_argument(
@@ -33,18 +37,35 @@ def parse_args():
         default=2,
         help="Number of workers for A3C experiments.",
     )
+    parser.add_argument(
+        "--outdir",
+        default="results",
+        help="Directory for experiment output files.",
+    )
     return parser.parse_args()
 
 
 def main():
-    """Print parsed arguments until experiment logic is implemented."""
+    """Dispatch the requested experiment."""
     args = parse_args()
-    print("Parsed experiment arguments:")
-    print(f"  algo: {args.algo}")
-    print(f"  episodes: {args.episodes}")
-    print(f"  seeds: {args.seeds}")
-    print(f"  workers: {args.workers}")
-    print("Experiment implementation will be added in later phases.")
+    outdir = ensure_dir(args.outdir)
+
+    if args.algo == "reinforce":
+        output_csv = Path(outdir) / "reinforce_rewards.csv"
+        train_reinforce(
+            seeds=args.seeds,
+            episodes=args.episodes,
+            output_csv=output_csv,
+        )
+        return
+
+    if args.algo == "baseline":
+        print("Baseline REINFORCE is not implemented yet. It will be added in Phase 5.")
+        return
+
+    if args.algo == "a3c":
+        print("A3C is not implemented yet. It will be added in Phase 6.")
+        return
 
 
 if __name__ == "__main__":

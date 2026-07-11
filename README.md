@@ -48,6 +48,23 @@ python check_env.py
 python check_env.py --steps 10 --seed 1
 ```
 
+## Running Basic REINFORCE
+
+Run a short smoke test before launching full experiments:
+
+```bash
+python run_experiment.py --algo reinforce --episodes 20 --seeds 1
+```
+
+Run the full planned REINFORCE experiment in Colab:
+
+```bash
+python run_experiment.py --algo reinforce --episodes 5000 --seeds 1 2 3 5 8
+```
+
+Results are saved to `results/reinforce_rewards.csv`. Full 5000-episode
+training should be done in Colab, not on the low-RAM local machine.
+
 ## Colab Training Note
 
 The full training runs are expected to be computationally expensive. Later
