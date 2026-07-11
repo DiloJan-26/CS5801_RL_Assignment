@@ -1,0 +1,60 @@
+# CS5801 Reinforcement Learning Assignment
+
+This repository contains the project skeleton for a master's-level Advanced AI
+assignment on policy-gradient reinforcement learning methods. The completed
+project will compare three PyTorch-based agents on the Gymnasium MuJoCo
+`InvertedPendulum-v4` control task.
+
+## Project Scope
+
+The algorithms to be implemented in later phases are:
+
+- REINFORCE
+- REINFORCE with state-value baseline subtraction
+- Asynchronous Advantage Actor-Critic (A3C)
+
+The planned experimental configuration is:
+
+- Environment: `InvertedPendulum-v4`
+- Seeds: `1, 2, 3, 5, 8`
+- Episodes: `5000`
+
+## Repository Structure
+
+- `agents/`: algorithm modules, neural network definitions, and shared helpers.
+- `results/`: experiment output files generated during training.
+- `plots/`: generated visualizations.
+- `report/`: assignment report materials.
+- `tutorial_original/`: original tutorial or reference materials kept separate
+  from the project implementation.
+
+## Setup
+
+Create and activate a Python virtual environment, then install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+MuJoCo support is provided through `gymnasium[mujoco]==1.3.0`. If setup is done
+in Google Colab, install the same requirements before running experiments.
+
+## Colab Training Note
+
+The full training runs are expected to be computationally expensive. Later
+phases may run the 5000-episode experiments in Colab and export result files
+back into the local `results/` directory for plotting and reporting.
+
+## Planned Commands
+
+The following commands are placeholders in Phase 1 and will become functional
+as the implementation is completed:
+
+```bash
+python check_env.py
+python run_experiment.py --algo reinforce --episodes 20 --seeds 1
+python run_experiment.py --algo baseline --episodes 20 --seeds 1
+python run_experiment.py --algo a3c --episodes 50 --seeds 1 --workers 2
+python run_all.py --episodes 5000 --seeds 1 2 3 5 8 --workers 2
+python plot_results.py
+```

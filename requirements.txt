@@ -1,0 +1,6 @@
+torch
+numpy
+pandas
+matplotlib
+seaborn
+gymnasium[mujoco]==1.3.0

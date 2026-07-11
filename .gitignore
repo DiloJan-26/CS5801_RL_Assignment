@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+results/*.csv
+plots/*.png
+plots/*.jpg
+plots/*.pdf
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+outputs_from_colab.zip
